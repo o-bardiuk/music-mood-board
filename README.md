@@ -12,7 +12,7 @@ The main purpose of **this single-page HTML app** is to quickly compare specific
 
 The app features a grid of clickable album covers, filtering and grouping options, audio cues, quick navigation, and playback controls.
 
-To use the app, download the project and open the **index.html** file in a text editor *(preferably Notepad++ or another editor with syntax highlighting)*. Add the paths to your audio files to the `audioFiles` array in the script section near the top of the file, then save it and open the file in a web browser.
+For everyday use, download only **index.html** and open it in a browser. All app code and demo entries are bundled in that file; demo audio and images load online. You can also drag your own audio files onto the page for the current session without editing code. For a persistent personal collection, use the optional setup below.
 
 No installation or server setup is required.
 
@@ -49,10 +49,10 @@ Each group creates an icon in the top left corner of the card, with unique color
 
 ## Setup
 
-Open `index.html` in a browser to see a working example. Edit the `audioFiles` array near the top of the `<script>` section in a text editor:
+Open `index.html` in a browser to see a working example. To use your own collection, create a JavaScript data file outside the repository, such as `D:\Google Drive\my_music.js`:
 
 ```js
-const audioFiles = [
+window.musicBoardData = [
   {
     path: 'file:///D:/Cubase Projects/MyProject/mix.mp3',
     tags: ['house'],
@@ -64,6 +64,18 @@ const audioFiles = [
   // ...
 ];
 ```
+
+Create `local-config.js` beside `index.html` with:
+
+```js
+window.musicBoardDataUrl = 'file:///D:/Google%20Drive/my_music.js';
+```
+
+This configuration is ignored by Git. Open the repository's `index.html` directly from disk and refresh after code or collection edits. Relative audio and cover paths resolve from the data file's folder; Windows drive paths and `file:///` URLs also work. Keep the original HTML as a backup if migrating an existing collection.
+
+Without a local configuration, the app uses its built-in demo collection. No companion JavaScript files are required. Demo audio is streamed from the hosted GitHub Pages demo, so it requires internet access. Hosted pages always use the demo; local files require opening the app from disk. If configured personal data cannot load or contains invalid JavaScript, the app displays an error instead of silently switching to the demo.
+
+Click **Missing files** to check the entire collection, including filtered-out tracks. The popup lists unavailable paths and their resolved locations, with **Copy list** and **Check again** buttons. Checks run six at a time without playing audio. Browser errors can also mean blocked or unsupported audio, so these are candidates to investigate, not proof that a file was deleted. Checks that take longer than eight seconds are marked unverified. Edit your data file to fix paths, then refresh the app.
 > [!WARNING]
 > If the file path contains ' _(single quote)_ the whole file path should be in double quotes or the ' sign should be escaped with a backslash. Examples:
 
@@ -72,7 +84,7 @@ or
 `{ path: "file:///d:/MUSIC/Apashe & High Klassified ft. Cherry Lena - I'm Fine (IMANU Remix).mp3" }`  
 
 > [!CAUTION]
-> If you allow syntax error in the `audioFiles` array, the app will not work. Make sure to check the browser console for errors if something is not working.
+> If your `window.musicBoardData` array contains a syntax error, the app will display a loading error. Check the browser console for details.
   
   
 | Field | Description |
@@ -91,7 +103,7 @@ or
 
 Додаток має сітку клікабельних обкладинок альбомів, фільтрацію та групування, аудіо-мітки (cues), швидку навігацію та елементи керування відтворенням.
 
-Щоб скористатися додатком, скачай проект і відкрий файл **index.html** у текстовому редакторі *(бажано Notepad++ або іншому редакторі з підсвіткою коду)*. Додай шляхи до своїх аудіофайлів у масив `audioFiles` у секції script ближче до початку файлу, після чого збережи його та відкрий у браузері.
+Для звичайного використання завантаж лише **index.html** і відкрий у браузері. Код додатка й записи демонстраційної колекції вбудовані в цей файл; демонстраційне аудіо й обкладинки завантажуються онлайн. Власні аудіофайли можна перетягувати на сторінку без редагування коду. Для постійної колекції використай необов’язкове налаштування нижче.
 
 Жодного встановлення чи налаштування сервера не потрібно.
 
@@ -128,10 +140,10 @@ or
 
 ## Налаштування
 
-Відкрийте `index.html` у браузері, щоб побачити робочий приклад. Відредагуйте масив `audioFiles` ближче до початку секції `<script>` у текстовому редакторі:
+Відкрийте `index.html` у браузері, щоб побачити робочий приклад. Для власної колекції створіть файл поза репозиторієм, наприклад `D:\Google Drive\my_music.js`:
 
 ```js
-const audioFiles = [
+window.musicBoardData = [
   {
     path: 'file:///D:/Cubase Projects/MyProject/mix.mp3',
     tags: ['house'],
@@ -151,7 +163,17 @@ const audioFiles = [
 `{ path: "file:///d:/MUSIC/Apashe & High Klassified ft. Cherry Lena - I'm Fine (IMANU Remix).mp3" }`
 
 > [!CAUTION]
-> Якщо у масиві `audioFiles` будуть синтаксичні помилки, додаток не працюватиме. Якщо щось не працює, обов’язково перевірте консоль браузера на наявність помилок.
+> Якщо у масиві `window.musicBoardData` будуть синтаксичні помилки, додаток покаже помилку завантаження. Подробиці є в консолі браузера.
+
+Поруч із `index.html` створіть `local-config.js`:
+
+```js
+window.musicBoardDataUrl = 'file:///D:/Google%20Drive/my_music.js';
+```
+
+Git ігнорує цей файл. Відкривайте `index.html` безпосередньо з диска та оновлюйте сторінку після змін коду або колекції. Відносні шляхи до аудіо й обкладинок рахуються від папки файлу даних. Без конфігурації та на опублікованому сайті завантажується демонстраційна колекція. Якщо налаштований файл даних не завантажується, додаток показує помилку.
+
+Кнопка **Missing files** перевіряє всі треки, включно з прихованими фільтром, і показує список проблемних шляхів. **Copy list** копіює список, **Check again** повторює перевірку. Помилка браузера може означати відсутній файл, заборону доступу або непідтримуваний формат; перевірки довші за вісім секунд позначаються як непідтверджені. Виправте шляхи у файлі даних та оновіть сторінку.
 
 
 | Поле | Опис |
